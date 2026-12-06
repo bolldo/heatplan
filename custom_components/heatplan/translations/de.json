@@ -1,0 +1,133 @@
+{
+  "title": "Heatplan",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Raum anlegen",
+        "description": "Lege einen Raum an und wähle die Thermostate, die gemeinsam gesteuert werden. Den Wochenplan bearbeitest du anschließend in der Seitenleiste unter „Heizplan“.",
+        "data": {
+          "name": "Raumname",
+          "climate_entities": "Thermostate",
+          "comfort_temperature": "Komforttemperatur",
+          "eco_temperature": "Absenktemperatur"
+        }
+      }
+    },
+    "error": {
+      "no_climates": "Bitte mindestens ein Thermostat wählen.",
+      "eco_above_comfort": "Die Absenktemperatur darf nicht über der Komforttemperatur liegen."
+    },
+    "abort": {
+      "already_configured": "Ein Raum mit diesem Namen existiert bereits."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Raumeinstellungen",
+        "data": {
+          "climate_entities": "Thermostate",
+          "temperature_sensor": "Externer Temperatursensor (optional)"
+        },
+        "data_description": {
+          "temperature_sensor": "Ohne Sensor wird der Mittelwert der Thermostat-Messwerte verwendet."
+        },
+        "sections": {
+          "temperatures": {
+            "name": "Temperaturen",
+            "data": {
+              "comfort_temperature": "Komforttemperatur",
+              "eco_temperature": "Absenktemperatur",
+              "boost_temperature": "Boost-Temperatur",
+              "boost_duration": "Boost-Dauer",
+              "vacation_temperature": "Urlaubstemperatur (Urlaubsmodus-Schalter)"
+            }
+          },
+          "window": {
+            "name": "Fenster-offen-Erkennung",
+            "data": {
+              "window_sensors": "Fensterkontakte",
+              "window_delay": "Verzögerung",
+              "window_temperature": "Temperatur bei offenem Fenster",
+              "drop_detection": "Erkennung per Temperatursturz",
+              "drop_threshold": "Temperatursturz innerhalb 10 Minuten",
+              "drop_duration": "Absenkdauer nach Temperatursturz"
+            },
+            "data_description": {
+              "window_temperature": "0 = Thermostate ausschalten"
+            }
+          },
+          "presence": {
+            "name": "Anwesenheit",
+            "data": {
+              "presence_entities": "Personen / Anwesenheitssensoren"
+            },
+            "data_description": {
+              "presence_entities": "Ist niemand zu Hause, wird auf die Absenktemperatur geregelt."
+            }
+          },
+          "summer": {
+            "name": "Sommerzeitraum",
+            "data": {
+              "summer_enabled": "Heizung im Sommer ausschalten",
+              "summer_start": "Beginn (TT.MM)",
+              "summer_end": "Ende (TT.MM)"
+            }
+          },
+          "behavior": {
+            "name": "Verhalten",
+            "data": {
+              "adopt_manual_changes": "Änderungen am Thermostat bis zum nächsten Schaltpunkt übernehmen"
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "invalid_date": "Ungültiges Datum, Format TT.MM.",
+      "no_climates": "Bitte mindestens ein Thermostat wählen.",
+      "eco_above_comfort": "Die Absenktemperatur darf nicht über der Komforttemperatur liegen."
+    }
+  },
+  "entity": {
+    "climate": {
+      "room": {
+        "name": "Raum"
+      }
+    },
+    "switch": {
+      "boost": {
+        "name": "Boost"
+      },
+      "vacation": {
+        "name": "Urlaubsmodus"
+      }
+    },
+    "sensor": {
+      "mode": {
+        "name": "Heizmodus",
+        "state": {
+          "comfort": "Komfort",
+          "eco": "Absenkung",
+          "override": "Manuell bis Schaltpunkt",
+          "manual": "Manuell (dauerhaft)",
+          "boost": "Boost",
+          "window_open": "Fenster offen",
+          "holiday": "Urlaub (Zeitraum)",
+          "vacation": "Urlaubsmodus",
+          "away": "Abwesend",
+          "summer": "Sommerpause",
+          "off": "Aus"
+        }
+      },
+      "next_switch": {
+        "name": "Nächster Schaltpunkt"
+      }
+    },
+    "binary_sensor": {
+      "window_open": {
+        "name": "Fenster offen"
+      }
+    }
+  }
+}

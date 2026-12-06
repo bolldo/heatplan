@@ -1,0 +1,133 @@
+{
+  "title": "Heatplan",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Create room",
+        "description": "Create a room and pick the thermostats it controls. Edit the weekly schedule afterwards via the sidebar panel “Heizplan”.",
+        "data": {
+          "name": "Room name",
+          "climate_entities": "Thermostats",
+          "comfort_temperature": "Comfort temperature",
+          "eco_temperature": "Eco temperature"
+        }
+      }
+    },
+    "error": {
+      "no_climates": "Select at least one thermostat.",
+      "eco_above_comfort": "Eco temperature must not exceed comfort temperature."
+    },
+    "abort": {
+      "already_configured": "A room with this name already exists."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Room settings",
+        "data": {
+          "climate_entities": "Thermostats",
+          "temperature_sensor": "External temperature sensor (optional)"
+        },
+        "data_description": {
+          "temperature_sensor": "Without a sensor the average of the thermostats' readings is used."
+        },
+        "sections": {
+          "temperatures": {
+            "name": "Temperatures",
+            "data": {
+              "comfort_temperature": "Comfort temperature",
+              "eco_temperature": "Eco temperature",
+              "boost_temperature": "Boost temperature",
+              "boost_duration": "Boost duration",
+              "vacation_temperature": "Vacation temperature (vacation switch)"
+            }
+          },
+          "window": {
+            "name": "Open window detection",
+            "data": {
+              "window_sensors": "Window sensors",
+              "window_delay": "Delay",
+              "window_temperature": "Temperature while window is open",
+              "drop_detection": "Detect by temperature drop",
+              "drop_threshold": "Temperature drop within 10 minutes",
+              "drop_duration": "Setback duration after drop"
+            },
+            "data_description": {
+              "window_temperature": "0 = switch thermostats off"
+            }
+          },
+          "presence": {
+            "name": "Presence",
+            "data": {
+              "presence_entities": "Persons / presence sensors"
+            },
+            "data_description": {
+              "presence_entities": "If nobody is home, the eco temperature is used."
+            }
+          },
+          "summer": {
+            "name": "Summer period",
+            "data": {
+              "summer_enabled": "Switch heating off in summer",
+              "summer_start": "Start (DD.MM)",
+              "summer_end": "End (DD.MM)"
+            }
+          },
+          "behavior": {
+            "name": "Behaviour",
+            "data": {
+              "adopt_manual_changes": "Keep changes made at the thermostat until the next switch point"
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "invalid_date": "Invalid date, use DD.MM.",
+      "no_climates": "Select at least one thermostat.",
+      "eco_above_comfort": "Eco temperature must not exceed comfort temperature."
+    }
+  },
+  "entity": {
+    "climate": {
+      "room": {
+        "name": "Room"
+      }
+    },
+    "switch": {
+      "boost": {
+        "name": "Boost"
+      },
+      "vacation": {
+        "name": "Vacation mode"
+      }
+    },
+    "sensor": {
+      "mode": {
+        "name": "Heating mode",
+        "state": {
+          "comfort": "Comfort",
+          "eco": "Eco",
+          "override": "Override until next switch",
+          "manual": "Manual (permanent)",
+          "boost": "Boost",
+          "window_open": "Window open",
+          "holiday": "Holiday (period)",
+          "vacation": "Vacation mode",
+          "away": "Away",
+          "summer": "Summer break",
+          "off": "Off"
+        }
+      },
+      "next_switch": {
+        "name": "Next switch point"
+      }
+    },
+    "binary_sensor": {
+      "window_open": {
+        "name": "Window open"
+      }
+    }
+  }
+}

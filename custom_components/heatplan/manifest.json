@@ -1,0 +1,18 @@
+{
+  "domain": "heatplan",
+  "name": "Heatplan",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "panel_custom",
+    "websocket_api"
+  ],
+  "documentation": "https://github.com/OWNER/heatplan",
+  "integration_type": "hub",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/OWNER/heatplan/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
