@@ -1,7 +1,7 @@
 {
   "domain": "heatplan",
   "name": "Heatplan",
-  "codeowners": [],
+  "codeowners": ["@bolldo"],
   "config_flow": true,
   "dependencies": [
     "frontend",
@@ -9,10 +9,10 @@
     "panel_custom",
     "websocket_api"
   ],
-  "documentation": "https://github.com/OWNER/heatplan",
+  "documentation": "https://github.com/bolldo/heatplan",
   "integration_type": "hub",
   "iot_class": "calculated",
-  "issue_tracker": "https://github.com/OWNER/heatplan/issues",
+  "issue_tracker": "https://github.com/bolldo/heatplan/issues",
   "requirements": [],
   "version": "0.1.0"
 }
